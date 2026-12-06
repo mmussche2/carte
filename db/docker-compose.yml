@@ -1,0 +1,17 @@
+# docker compose -f db/docker-compose.yml up -d
+# Les scripts *.sql de ce dossier sont exécutés dans l'ordre au premier démarrage.
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: carte
+      POSTGRES_USER: carte
+      POSTGRES_PASSWORD: carte
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./002_data.sql:/docker-entrypoint-initdb.d/002_data.sql:ro
+      - carte-pgdata:/var/lib/postgresql/data
+volumes:
+  carte-pgdata:

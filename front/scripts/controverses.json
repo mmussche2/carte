@@ -1,0 +1,55 @@
+[
+  {
+    "deputeId": "PA793656",
+    "date": "2026-02-25",
+    "type": "propos d'un collaborateur",
+    "statut": "allégation de presse ; collaborateur licencié par la députée ; aucune décision judiciaire connue",
+    "resume": "Mediapart a révélé que son assistant parlementaire était l'auteur, sous pseudonyme sur X, de messages qualifiés par le média de racistes, homophobes et antisémites (admiration alléguée pour le Troisième Reich). La députée a annoncé son licenciement. L'intéressé a présenté ses excuses en évoquant un compte anonyme d'« ultra-provocation ».",
+    "sources": [
+      "https://www.lyoncapitale.fr/?p=483272"
+    ]
+  },
+  {
+    "deputeId": "PA793432",
+    "date": "2026-10-09",
+    "type": "propos d'un collaborateur",
+    "statut": "allégation de presse (Libération) ; contrat de l'attaché en cours de rupture ; aucune décision judiciaire connue ; le député affirme ignorer ces écrits, antérieurs à son embauche",
+    "resume": "Libération a attribué à son attaché parlementaire des publications Facebook (2018-2022) qualifiées par le journal de racistes, antisémites et fascistes (dont une blague sur les Juifs et des références à Brasillach et Pierre Hillard). Le député a annoncé mettre fin au contrat « pour laisser le temps de la clarification ». Les qualifications sont celles de Libération, non confirmées par l'AFP.",
+    "sources": [
+      "https://fr.timesofisrael.com/le-depute-rn-allisio-se-separe-dun-assistant-mis-en-cause-par-liberation-pour-des-posts-facebook/"
+    ]
+  },
+  {
+    "deputeId": "PA795540",
+    "date": "2026-04-16",
+    "type": "condamnation",
+    "statut": "condamnation en appel (cour d'appel de Paris) ; pourvoi en cassation non mentionné par les sources consultées ; première instance : Sens, 2025, 3 000 € d'amende",
+    "resume": "Propos tenus le 1er juillet 2024 dans L'Yonne républicaine, entre les deux tours des législatives, sur des Maghrébins arrivés au pouvoir qui « n'ont pas leur place dans les hauts lieux ». Condamné en appel à 1 000 € d'amende avec sursis pour propos racistes (injure publique à raison de l'origine) ; relaxé de la provocation à la discrimination / haine raciale. Condamné en première instance à 3 000 € d'amende par le tribunal de Sens (17 avril ou 2 mai 2025 selon les sources). Parties civiles : MRAP 89, Licra, LDH.",
+    "sources": [
+      "https://www.franceinfo.fr/societe/racisme/yonne-le-depute-daniel-grenon-ex-rn-condamne-en-appel-pour-propos-racistes_7943489.html",
+      "https://www.macommune.info/un-maghrebin-binational-na-pas-sa-place-en-hauts-lieux-un-depute-ex-rn-condamne/"
+    ]
+  },
+  {
+    "deputeId": "PA794598",
+    "date": "2025-09-02",
+    "type": "condamnation",
+    "statut": "condamnation en première instance (tribunal correctionnel de Thionville) ; relaxé du chef d'injure raciste ; je n'ai pas trouvé d'information sur un appel ; le caractère raciste n'a PAS été retenu",
+    "resume": "Après avoir lancé « Joue pas ta racaille » au député Belkhir Belhaddad (Hayange, octobre 2023), il est condamné à 300 € d'amende avec sursis pour outrage et diffamation non publique. Le tribunal l'a relaxé de l'injure à raison de l'origine ; la victime juge « incompréhensible » que le caractère raciste ne soit pas retenu. Il conteste tout racisme.",
+    "sources": [
+      "https://ground.news/article/moselle-belhaddad-jacobelli-case-mp-rn-sentenced-for-contempt-but-released-on-racist-insult",
+      "https://lcp.fr/actualites/joue-pas-ta-racaille-belkhir-belhaddad-renaissance-confirme-avoir-depose-plainte-pour"
+    ]
+  },
+  {
+    "deputeId": "PA840837",
+    "date": "2025",
+    "type": "appartenance à un groupe",
+    "statut": "aucune condamnation ; aucun propos personnel attribué ; signalement (article 40) déposé par Thomas Portes visant les auteurs des messages ; dates de publication divergentes selon les sources (juin ou novembre 2025)",
+    "resume": "Cité par l'enquête de Les Jours parmi neuf députés RN présents dans le groupe Facebook privé « La France avec Jordan Bardella », dont des messages ont été qualifiés de racistes, antisémites, islamophobes et homophobes. Les sources consultées ne disent pas qu'il y ait publié ni réagi. Le RN indique que les députés ont quitté ou quitteront le groupe.",
+    "sources": [
+      "https://www.bladi.net/groupe-facebook-raciste-lie-jordan-bardella-embarrasse,115094.html",
+      "https://www.brut.media/fr/articles/des-deputes-rn-dans-un-groupe-facebook-au-contenu-raciste-la-gauche-indignee"
+    ]
+  }
+]
