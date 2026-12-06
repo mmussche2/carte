@@ -1,0 +1,29 @@
+# Lance les trois images publiées par le pipeline.
+#   REGISTRY=ghcr.io/<owner> TAG=<sha|latest> POSTGRES_PASSWORD=... JWT_SECRET=... ADMIN_PASSWORD=... \
+#     docker compose -f deploy/docker-compose.yml up -d
+services:
+  db:
+    image: ${REGISTRY}/carte-db:${TAG:-latest}
+    environment:
+      POSTGRES_USER: carte
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?à définir}
+    volumes:
+      - carte-pgdata:/var/lib/postgresql/data
+  back:
+    image: ${REGISTRY}/carte-back:${TAG:-latest}
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/carte
+      DB_USER: carte
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?à définir}
+      JWT_SECRET: ${JWT_SECRET:?à définir (32 caractères minimum)}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?à définir}
+  front:
+    image: ${REGISTRY}/carte-front:${TAG:-latest}
+    depends_on:
+      - back
+    ports:
+      - "80:80"
+volumes:
+  carte-pgdata:
