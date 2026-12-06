@@ -1,4 +1,4 @@
-package fr.carte.back;
+package fr.carte.back.exception;
 
 import java.util.List;
 

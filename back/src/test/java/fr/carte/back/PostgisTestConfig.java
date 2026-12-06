@@ -11,7 +11,7 @@ import org.testcontainers.utility.MountableFile;
 
 /** PostGIS éphémère, initialisé avec les scripts de ../db (nécessite Docker). */
 @TestConfiguration(proxyBeanMethods = false)
-class PostgisTestConfig {
+public class PostgisTestConfig {
 
 	@Bean
 	@ServiceConnection

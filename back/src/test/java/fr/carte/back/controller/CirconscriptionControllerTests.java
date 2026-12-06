@@ -1,4 +1,5 @@
-package fr.carte.back;
+package fr.carte.back.controller;
+import fr.carte.back.PostgisTestConfig;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;

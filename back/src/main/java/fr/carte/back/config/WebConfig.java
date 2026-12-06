@@ -1,4 +1,4 @@
-package fr.carte.back;
+package fr.carte.back.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;

@@ -1,4 +1,4 @@
-package fr.carte.back;
+package fr.carte.back.mapper;
 
 import java.util.Comparator;
 import java.util.List;
