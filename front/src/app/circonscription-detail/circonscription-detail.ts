@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { AuthService } from '../auth/auth';
-import { ControverseFormComponent } from './controverse-form';
-import { CirconscriptionProps, Controverse } from './models';
+import { ControverseFormComponent } from '../controverse-form/controverse-form';
+import { CirconscriptionProps, Controverse } from '../models';
 
 /** Popin de détail d'une circonscription : député, controverses et (si connecté) ajout d'une controverse. */
 @Component({

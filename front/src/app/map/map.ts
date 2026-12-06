@@ -21,8 +21,8 @@ import VectorSource from 'ol/source/Vector';
 import { Fill, Stroke, Style } from 'ol/style';
 import View from 'ol/View';
 import { API_URL } from '../api';
-import { CirconscriptionDetailComponent } from './circonscription-detail';
-import { CirconscriptionProps, Controverse } from './models';
+import { CirconscriptionDetailComponent } from '../circonscription-detail/circonscription-detail';
+import { CirconscriptionProps, Controverse } from '../models';
 
 const FALLBACK_COLOR = '#9e9e9e';
 

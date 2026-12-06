@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { LoginComponent } from './auth/login';
+import { LoginComponent } from './auth/login/login';
 import { MapComponent } from './map/map';
 
 @Component({

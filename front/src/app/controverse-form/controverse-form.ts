@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { API_URL } from '../api';
-import { Controverse } from './models';
+import { Controverse } from '../models';
 
 const URL_PATTERN = /^https?:\/\/\S+$/;
 
