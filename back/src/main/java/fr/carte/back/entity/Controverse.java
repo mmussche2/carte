@@ -49,6 +49,16 @@ public class Controverse {
 	protected Controverse() {
 	}
 
+	public Controverse(Depute depute, String dateEvenement, String type, String statut, String resume,
+			Set<String> sources) {
+		this.depute = depute;
+		this.dateEvenement = dateEvenement;
+		this.type = type;
+		this.statut = statut;
+		this.resume = resume;
+		this.sources = sources;
+	}
+
 	public Long getId() {
 		return id;
 	}

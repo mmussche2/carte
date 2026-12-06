@@ -51,6 +51,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Identifiants invalides");
 	}
 
+	@ExceptionHandler(DeputeIntrouvableException.class)
+	ProblemDetail deputeIntrouvable(DeputeIntrouvableException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+	}
+
 	private static ProblemDetail avecErreurs(List<String> erreurs) {
 		ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Requête invalide");
 		problem.setProperty("erreurs", erreurs);

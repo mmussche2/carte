@@ -53,7 +53,7 @@ public class CirconscriptionMapper {
 				controverses);
 	}
 
-	private ControverseDto toDto(Controverse c) {
+	public ControverseDto toDto(Controverse c) {
 		return new ControverseDto(c.getDateEvenement(), c.getType(), c.getStatut(), c.getResume(),
 				c.getSources().stream().sorted().toList());
 	}

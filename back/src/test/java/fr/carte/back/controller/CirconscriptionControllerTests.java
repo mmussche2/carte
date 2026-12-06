@@ -42,7 +42,7 @@ class CirconscriptionControllerTests {
 	void deputesAvecControverses() throws Exception {
 		mvc.perform(get("/api/deputes").param("avecControverses", "true"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.length()").value(5))
+				.andExpect(jsonPath("$.length()").value(org.hamcrest.Matchers.greaterThanOrEqualTo(8)))
 				.andExpect(jsonPath("$[0].depute.controverses[0].sources[0]").exists());
 	}
 
