@@ -1,0 +1,55 @@
+<div class="overlay" (keydown.escape)="cancel()">
+  <form
+    class="dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titre-controverse"
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
+    <h2 id="titre-controverse">Ajouter une casserole</h2>
+    @if (deputeNom()) {
+      <div class="muted">{{ deputeNom() }}</div>
+    }
+
+    <label>
+      <span class="label required">Date de l'événement</span>
+      <input type="date" formControlName="date" />
+      @if (form.controls.date.touched && form.controls.date.invalid) {
+        <small class="field-error">Date requise.</small>
+      }
+    </label>
+
+    <label>
+      <span class="label required">Type</span>
+      <input type="text" formControlName="type" maxlength="100" placeholder="ex. condamnation" />
+    </label>
+
+    <label>
+      <span class="label required">Statut</span>
+      <input type="text" formControlName="statut" placeholder="ex. condamnation en appel, pourvoi en cours" />
+    </label>
+
+    <label>
+      <span class="label required">Résumé</span>
+      <textarea formControlName="resume" rows="4"></textarea>
+    </label>
+
+    <label>
+      <span class="label required">Sources (une URL par ligne)</span>
+      <textarea formControlName="sources" rows="3" placeholder="https://…"></textarea>
+      @if (form.controls.sources.touched && form.controls.sources.invalid) {
+        <small class="field-error">Au moins une URL http(s), une par ligne.</small>
+      }
+    </label>
+
+    @if (error()) {
+      <div class="error" role="alert">{{ error() }}</div>
+    }
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || busy()">Ajouter</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
+    </div>
+  </form>
+</div>

@@ -7,41 +7,6 @@
   </div>
 
   @if (selected(); as c) {
-    <section class="detail">
-      <header>
-        <strong>{{ c.nomCirconscription }}</strong>
-        <button type="button" (click)="deselect()" aria-label="Fermer">×</button>
-      </header>
-      <div class="muted">{{ c.nomDepartement }} ({{ c.codeDepartement }})</div>
-
-      @if (c.depute; as d) {
-        <div class="depute">
-          <span class="swatch" [style.background]="d.couleur"></span>
-          {{ d.civilite }} {{ d.prenom }} {{ d.nom }}
-        </div>
-        <div class="muted">{{ d.groupeNom ?? 'Sans groupe' }}</div>
-
-        @if (d.controverses.length) {
-          <h3>Controverses documentées ({{ d.controverses.length }})</h3>
-          @for (k of d.controverses; track $index) {
-            <article class="controverse">
-              <div>
-                <span class="badge">{{ k.statut }}</span> <small>{{ k.date }} · {{ k.type }}</small>
-              </div>
-              <p>{{ k.resume }}</p>
-              <ul>
-                @for (s of k.sources; track s) {
-                  <li><a [href]="s" target="_blank" rel="noopener noreferrer">{{ s }}</a></li>
-                }
-              </ul>
-            </article>
-          }
-        } @else {
-          <div class="muted">Aucune controverse documentée dans la base.</div>
-        }
-      } @else {
-        <div class="muted">Siège sans député.</div>
-      }
-    </section>
+    <app-circonscription-detail [circonscription]="c" (closed)="deselect()" (controverseAdded)="onControverseAdded($event)" />
   }
 </div>

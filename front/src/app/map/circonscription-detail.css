@@ -1,0 +1,78 @@
+:host {
+  display: block;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close {
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.add {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.muted {
+  color: #555;
+  font-size: 13px;
+}
+
+.depute {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+h3 {
+  margin: 10px 0 4px;
+  font-size: 14px;
+  color: #b71c1c;
+}
+
+.controverse {
+  border-left: 3px solid #d32f2f;
+  padding-left: 8px;
+  margin-bottom: 8px;
+}
+
+.controverse summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 2px 0;
+}
+
+.controverse[open] summary {
+  margin-bottom: 4px;
+}
+
+.controverse p {
+  margin: 4px 0;
+}
+
+.controverse ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.badge {
+  background: #d32f2f;
+  color: #fff;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+}

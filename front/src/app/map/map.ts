@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { defaults as defaultControls, ScaleLine } from 'ol/control';
-import { FeatureLike } from 'ol/Feature';
+import Feature, { FeatureLike } from 'ol/Feature';
 import GeoJSON from 'ol/format/GeoJSON';
 import Map from 'ol/Map';
 import { fromLonLat } from 'ol/proj';
@@ -21,12 +21,14 @@ import VectorSource from 'ol/source/Vector';
 import { Fill, Stroke, Style } from 'ol/style';
 import View from 'ol/View';
 import { API_URL } from '../api';
-import { CirconscriptionProps } from './models';
+import { CirconscriptionDetailComponent } from './circonscription-detail';
+import { CirconscriptionProps, Controverse } from './models';
 
 const FALLBACK_COLOR = '#9e9e9e';
 
 @Component({
   selector: 'app-map',
+  imports: [CirconscriptionDetailComponent],
   templateUrl: './map.html',
   styleUrl: './map.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,6 +56,17 @@ export class MapComponent implements OnDestroy {
     const view = this.map?.getView();
     if (view) {
       view.animate({ zoom: (view.getZoom() ?? 0) + delta, duration: 200 });
+    }
+  }
+
+  /** Controverse créée : l'ajoute au député affiché (panneau + contour rouge de la carte). */
+  protected onControverseAdded(created: Controverse): void {
+    const c = this.selected();
+    if (c?.depute) {
+      const controverses = [...c.depute.controverses, created].sort((a, b) => a.date.localeCompare(b.date));
+      const depute = { ...c.depute, controverses };
+      this.selected.set({ ...c, depute });
+      (this.selectedFeature as Feature | undefined)?.set('depute', depute);
     }
   }
 

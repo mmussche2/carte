@@ -5,3 +5,47 @@ body {
   margin: 0;
   height: 100%;
 }
+
+:root {
+  --color-primary: #1565c0;
+  --color-primary-hover: #0d47a1;
+  --color-secondary: #e0e0e0;
+  --color-secondary-hover: #cfcfcf;
+  --color-secondary-text: #333;
+  --color-disabled: #bdbdbd;
+}
+
+.btn {
+  padding: 6px 16px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-secondary-text);
+  border-color: #bdbdbd;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-secondary-hover);
+}
+
+/* Bouton désactivé : grisé et non cliquable */
+.btn:disabled {
+  background: var(--color-disabled);
+  color: #757575;
+  border-color: transparent;
+  cursor: not-allowed;
+}

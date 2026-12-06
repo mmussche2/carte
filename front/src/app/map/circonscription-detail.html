@@ -1,0 +1,50 @@
+<section class="detail">
+  <header>
+    <strong>{{ circonscription().nomCirconscription }}</strong>
+    <button type="button" class="close" (click)="closed.emit()" aria-label="Fermer">×</button>
+  </header>
+  <div class="muted">{{ circonscription().nomDepartement }} ({{ circonscription().codeDepartement }})</div>
+
+  @if (circonscription().depute; as d) {
+    <div class="depute">
+      <span class="swatch" [style.background]="d.couleur"></span>
+      {{ d.civilite }} {{ d.prenom }} {{ d.nom }}
+    </div>
+    <div class="muted">{{ d.groupeNom ?? 'Sans groupe' }}</div>
+
+    @if (d.controverses.length) {
+      <h3>Casseroles documentées ({{ d.controverses.length }})</h3>
+      @for (k of d.controverses; track $index) {
+        <details class="controverse">
+          <summary>{{ k.type }}</summary>
+          <div>
+            <span class="badge">{{ k.statut }}</span> <small>{{ k.date }}</small>
+          </div>
+          <p>{{ k.resume }}</p>
+          <ul>
+            @for (s of k.sources; track s) {
+              <li><a [href]="s" target="_blank" rel="noopener noreferrer">{{ s }}</a></li>
+            }
+          </ul>
+        </details>
+      }
+    } @else {
+      <div class="muted">Aucune casserole documentée dans la base.</div>
+    }
+
+    @if (auth.isLoggedIn()) {
+      <button type="button" class="btn btn-primary add" (click)="adding.set(true)">Ajouter une casserole</button>
+    }
+
+    @if (adding() && auth.isLoggedIn()) {
+      <app-controverse-form
+        [deputeId]="d.id"
+        [deputeNom]="d.prenom + ' ' + d.nom"
+        (added)="onAdded($event)"
+        (cancelled)="adding.set(false)"
+      />
+    }
+  } @else {
+    <div class="muted">Siège sans député.</div>
+  }
+</section>
