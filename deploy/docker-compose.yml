@@ -1,6 +1,8 @@
 # Lance les trois images publiées par le pipeline.
 #   REGISTRY=ghcr.io/<owner> TAG=<sha|latest> POSTGRES_PASSWORD=... JWT_SECRET=... ADMIN_PASSWORD=... \
 #     docker compose -f deploy/docker-compose.yml up -d
+# Mise à jour quotidienne des casseroles par Claude (facturée à l'usage, désactivée par défaut) :
+#   CASSEROLES_ENABLED=true ANTHROPIC_API_KEY=... (optionnel : CASSEROLES_CRON, CASSEROLES_MODEL, CASSEROLES_MAX_DEPUTES)
 services:
   db:
     image: ${REGISTRY}/carte-db:${TAG:-latest}
@@ -19,6 +21,11 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD:?à définir}
       JWT_SECRET: ${JWT_SECRET:?à définir (32 caractères minimum)}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?à définir}
+      CASSEROLES_ENABLED: ${CASSEROLES_ENABLED:-false}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CASSEROLES_CRON: ${CASSEROLES_CRON:-0 0 3 * * *}
+      CASSEROLES_MODEL: ${CASSEROLES_MODEL:-claude-opus-5-5}
+      CASSEROLES_MAX_DEPUTES: ${CASSEROLES_MAX_DEPUTES:-0}
   front:
     image: ${REGISTRY}/carte-front:${TAG:-latest}
     depends_on:

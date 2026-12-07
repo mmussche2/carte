@@ -34,9 +34,17 @@ CREATE TABLE controverse (
     date_evenement VARCHAR(10) NOT NULL,           -- AAAA-MM-JJ ou AAAA quand la date exacte est incertaine
     type      VARCHAR(100) NOT NULL,
     statut    TEXT         NOT NULL,               -- distingue allégation de presse / condamnation, instance, recours
-    resume    TEXT         NOT NULL
+    resume    TEXT         NOT NULL,
+    publiee   BOOLEAN      NOT NULL DEFAULT TRUE,  -- FALSE : proposée par la mise à jour automatique, à valider par un admin
+    origine   VARCHAR(20)  NOT NULL DEFAULT 'manuelle'  -- 'manuelle' ou 'auto'
 );
 CREATE INDEX idx_controverse_depute ON controverse (depute_id);
+
+-- Dernière recherche automatique de casseroles par député (ordre de traitement du job quotidien).
+CREATE TABLE depute_verification (
+    depute_id            VARCHAR(20)  PRIMARY KEY REFERENCES depute (id) ON DELETE CASCADE,
+    derniere_verification TIMESTAMPTZ NOT NULL
+);
 
 CREATE TABLE controverse_source (
     controverse_id BIGINT NOT NULL REFERENCES controverse (id) ON DELETE CASCADE,

@@ -7,6 +7,7 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 
 import fr.carte.back.dto.CirconscriptionDto;
+import fr.carte.back.dto.ControverseAdminDto;
 import fr.carte.back.dto.ControverseDto;
 import fr.carte.back.dto.DeputeCirconscriptionDto;
 import fr.carte.back.dto.DeputeDto;
@@ -51,6 +52,14 @@ public class CirconscriptionMapper {
 		return new DeputeDto(d.getId(), d.getCivilite(), d.getPrenom(), d.getNom(),
 				g == null ? null : g.getSigle(), g == null ? null : g.getNom(), g == null ? null : g.getCouleur(),
 				controverses);
+	}
+
+	/** Le député de la controverse doit être chargé (graphe du repository). */
+	public ControverseAdminDto toAdminDto(Controverse c) {
+		Depute d = c.getDepute();
+		return new ControverseAdminDto(c.getId(), d.getId(), d.getPrenom() + " " + d.getNom(), c.getDateEvenement(),
+				c.getType(), c.getStatut(), c.getResume(), c.getSources().stream().sorted().toList(), c.isPubliee(),
+				c.getOrigine());
 	}
 
 	public ControverseDto toDto(Controverse c) {
