@@ -33,7 +33,8 @@ import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
 /**
  * API stateless protégée par JWT : la lecture (GET) reste publique, toute écriture
- * (POST, PUT, PATCH, DELETE) exige le rôle ADMIN. Seul {@code POST /api/auth/login} est ouvert.
+ * (POST, PUT, PATCH, DELETE) exige le rôle ADMIN. Seuls {@code POST /api/auth/login} et les propositions anonymes
+ * ({@code POST /api/deputes/{id}/controverses/propositions}, non publiées avant validation) sont ouverts.
  */
 @Configuration
 @EnableWebSecurity
@@ -48,6 +49,7 @@ public class SecurityConfig {
 				.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(a -> a
 						.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+						.requestMatchers(HttpMethod.POST, "/api/deputes/*/controverses/propositions").permitAll()
 						.requestMatchers(HttpMethod.POST, "/**").hasRole("ADMIN")
 						.requestMatchers(HttpMethod.PUT, "/**").hasRole("ADMIN")
 						.requestMatchers(HttpMethod.PATCH, "/**").hasRole("ADMIN")

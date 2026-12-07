@@ -48,11 +48,12 @@ public class Controverse {
 
 	private boolean publiee = true;
 
-	/** {@code manuelle} (saisie admin) ou {@code auto} (proposée par la mise à jour quotidienne). */
+	/** {@code manuelle} (saisie admin), {@code auto} (mise à jour quotidienne) ou {@code utilisateur} (proposition anonyme). */
 	private String origine = ORIGINE_MANUELLE;
 
 	public static final String ORIGINE_MANUELLE = "manuelle";
 	public static final String ORIGINE_AUTO = "auto";
+	public static final String ORIGINE_UTILISATEUR = "utilisateur";
 
 	protected Controverse() {
 	}

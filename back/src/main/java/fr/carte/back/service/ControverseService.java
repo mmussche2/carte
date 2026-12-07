@@ -21,12 +21,14 @@ public class ControverseService {
 	private final DeputeRepository deputes;
 	private final DeputeControverseRepository controverses;
 	private final CirconscriptionMapper mapper;
+	private final PropositionRateLimiter limiteur;
 
 	public ControverseService(DeputeRepository deputes, DeputeControverseRepository controverses,
-			CirconscriptionMapper mapper) {
+			CirconscriptionMapper mapper, PropositionRateLimiter limiteur) {
 		this.deputes = deputes;
 		this.controverses = controverses;
 		this.mapper = mapper;
+		this.limiteur = limiteur;
 	}
 
 	/** Ajoute une controverse (avec ses sources) à un député. */
@@ -36,5 +38,18 @@ public class ControverseService {
 		Controverse controverse = new Controverse(depute, requete.date(), requete.type().strip(),
 				requete.statut().strip(), requete.resume().strip(), new LinkedHashSet<>(requete.sources()));
 		return mapper.toDto(controverses.save(controverse));
+	}
+
+	/**
+	 * Proposition d'un utilisateur non enregistré : enregistrée non publiée, en attente de validation par un admin.
+	 * Limitée par adresse IP.
+	 */
+	@Transactional
+	public void proposer(String deputeId, ControverseRequest requete, String ip) {
+		limiteur.verifier(ip);
+		Depute depute = deputes.findById(deputeId).orElseThrow(() -> new DeputeIntrouvableException(deputeId));
+		controverses.save(new Controverse(depute, requete.date(), requete.type().strip(), requete.statut().strip(),
+				requete.resume().strip(), new LinkedHashSet<>(requete.sources()), false,
+				Controverse.ORIGINE_UTILISATEUR));
 	}
 }
