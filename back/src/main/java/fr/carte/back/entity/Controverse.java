@@ -46,21 +46,49 @@ public class Controverse {
 	@Column(name = "url")
 	private Set<String> sources = new LinkedHashSet<>();
 
+	private boolean publiee = true;
+
+	/** {@code manuelle} (saisie admin) ou {@code auto} (proposée par la mise à jour quotidienne). */
+	private String origine = ORIGINE_MANUELLE;
+
+	public static final String ORIGINE_MANUELLE = "manuelle";
+	public static final String ORIGINE_AUTO = "auto";
+
 	protected Controverse() {
 	}
 
+	/** Controverse saisie par un admin : publiée immédiatement. */
 	public Controverse(Depute depute, String dateEvenement, String type, String statut, String resume,
 			Set<String> sources) {
+		this(depute, dateEvenement, type, statut, resume, sources, true, ORIGINE_MANUELLE);
+	}
+
+	public Controverse(Depute depute, String dateEvenement, String type, String statut, String resume,
+			Set<String> sources, boolean publiee, String origine) {
 		this.depute = depute;
 		this.dateEvenement = dateEvenement;
 		this.type = type;
 		this.statut = statut;
 		this.resume = resume;
 		this.sources = sources;
+		this.publiee = publiee;
+		this.origine = origine;
 	}
 
 	public Long getId() {
 		return id;
+	}
+
+	public Depute getDepute() {
+		return depute;
+	}
+
+	public boolean isPubliee() {
+		return publiee;
+	}
+
+	public String getOrigine() {
+		return origine;
 	}
 
 	public String getDateEvenement() {

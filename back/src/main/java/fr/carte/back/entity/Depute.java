@@ -4,6 +4,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 import org.hibernate.annotations.Immutable;
+import org.hibernate.annotations.SQLRestriction;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -31,7 +32,9 @@ public class Depute {
 	@JoinColumn(name = "groupe_sigle")
 	private GroupePolitique groupe;
 
+	/** Seules les controverses publiées sont visibles ; les propositions automatiques attendent une validation. */
 	@OneToMany(mappedBy = "depute")
+	@SQLRestriction("publiee = true")
 	private Set<Controverse> controverses = new LinkedHashSet<>();
 
 	protected Depute() {

@@ -15,6 +15,7 @@ fr.carte.back
   BackApplication          (seule classe à la racine)
   controller/              @RestController, rien d'autre
   service/                 logique métier, @Service @Transactional(readOnly = true)
+  client/                  appels à des API externes (ex. Claude) ; reçoit et renvoie des types simples / DTO
   mapper/                  entités -> DTO
   repository/              interfaces Spring Data
   entity/                  entités JPA
@@ -27,6 +28,8 @@ fr.carte.back
 ## Règles de dépendance
 
 - `controller` -> `service` -> `repository`. Jamais de repository dans un controller.
+- `service` -> `client` pour tout appel externe ; jamais `controller` -> `client`. Un `client` ne touche ni repository ni entité : le service lui passe des valeurs simples ou des DTO et garde la transaction (pas d'appel réseau long dans une transaction).
+- Les traitements planifiés (`@Scheduled`) vivent dans un `service` ; ce qui est coûteux ou externe est désactivé par défaut (`@ConditionalOnProperty`), pour que tests et CI n'aient besoin d'aucune clé.
 - Le controller ne manipule que des DTO et des types simples. Aucune entité JPA ne sort du service (évite `LazyInitializationException`, cf. `spring.jpa.open-in-view=false`).
 - Le mapper est appelé par le service, dans la transaction : tout ce qu'il lit doit être chargé (`@EntityGraph`, `join fetch`).
 - Pagination : paginer sur les identifiants, puis charger le graphe avec `findByCodeIn` (voir `CirconscriptionService.parDepartement`), pour ne pas paginer en mémoire.

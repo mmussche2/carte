@@ -177,4 +177,4 @@ jobs:
         run: |
           echo "TODO : l'environnement staging n'existe pas encore."
           echo "Images à déployer : ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/carte-{front,back,db}:${GITHUB_SHA}"
-          echo "Base de départ : deploy/docker-compose.yml (REGISTRY, TAG, POSTGRES_PASSWORD, JWT_SECRET, ADMIN_PASSWORD)."
+          echo "Base de départ : deploy/docker-compose.yml (REGISTRY, TAG, POSTGRES_PASSWORD, JWT_SECRET, ADMIN_PASSWORD, et pour la mise à jour des casseroles CASSEROLES_ENABLED, ANTHROPIC_API_KEY)."
