@@ -69,11 +69,13 @@ jobs:
       - name: Tests front
         working-directory: front
         run: npx ng test --no-watch
-      - name: Stocke le build front
-        uses: actions/cache/save@v4
+      - name: Stocke le build front (artefact)
+        uses: actions/upload-artifact@v4
         with:
+          name: front-dist
           path: front/dist/carte/browser
-          key: front-dist-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 7
 
   mvn-build:
     needs: mvn-install
@@ -95,11 +97,13 @@ jobs:
         run: |
           chmod +x mvnw
           ./mvnw -B verify
-      - name: Stocke le jar du back
-        uses: actions/cache/save@v4
+      - name: Stocke le jar du back (artefact)
+        uses: actions/upload-artifact@v4
         with:
+          name: back-jar
           path: back/target/*.jar
-          key: back-jar-${{ github.sha }}
+          if-no-files-found: error
+          retention-days: 7
 
   # --- Images Docker ----------------------------------------------------------------------------
   packaging:
@@ -110,18 +114,16 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
-      - name: Restaure le build front
-        uses: actions/cache/restore@v4
+      - name: Récupère le build front
+        uses: actions/download-artifact@v4
         with:
+          name: front-dist
           path: front/dist/carte/browser
-          key: front-dist-${{ github.sha }}
-          fail-on-cache-miss: true
-      - name: Restaure le jar du back
-        uses: actions/cache/restore@v4
+      - name: Récupère le jar du back
+        uses: actions/download-artifact@v4
         with:
-          path: back/target/*.jar
-          key: back-jar-${{ github.sha }}
-          fail-on-cache-miss: true
+          name: back-jar
+          path: back/target
       - name: Nom du registre (en minuscules)
         run: echo "REGISTRY=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
       - uses: docker/setup-buildx-action@v3
