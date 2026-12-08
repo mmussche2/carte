@@ -3,7 +3,7 @@ import { AuthService } from '../auth/auth';
 import { ControverseFormComponent } from '../controverse-form/controverse-form';
 import { CirconscriptionProps, Controverse } from '../models';
 
-/** Popin de détail d'une circonscription : député, controverses et (si connecté) ajout d'une controverse. */
+/** Popin de détail d'une circonscription : député, controverses, ajout (admin) ou proposition (visiteur). */
 @Component({
   selector: 'app-circonscription-detail',
   imports: [ControverseFormComponent],
@@ -12,7 +12,7 @@ import { CirconscriptionProps, Controverse } from '../models';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CirconscriptionDetailComponent {
-  /** Le seul compte existant est ADMIN : être connecté suffit à pouvoir ajouter une controverse. */
+  /** Le seul compte existant est ADMIN : connecté, l'ajout est publié ; sinon c'est une proposition à valider. */
   protected readonly auth = inject(AuthService);
 
   readonly circonscription = input.required<CirconscriptionProps>();
@@ -21,6 +21,12 @@ export class CirconscriptionDetailComponent {
   readonly controverseAdded = output<Controverse>();
 
   protected readonly adding = signal(false);
+  protected readonly proposed = signal(false);
+
+  protected onProposed(): void {
+    this.proposed.set(true);
+    this.adding.set(false);
+  }
 
   protected onAdded(created: Controverse): void {
     this.controverseAdded.emit(created);

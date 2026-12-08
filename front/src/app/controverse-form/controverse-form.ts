@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { API_URL } from '../api';
+import { AuthService } from '../auth/auth';
 import { Controverse } from '../models';
 
 const URL_PATTERN = /^https?:\/\/\S+$/;
@@ -20,7 +21,11 @@ function parseSources(raw: string): string[] {
     .filter((l) => l.length > 0);
 }
 
-/** Popup de création d'une controverse pour un député (POST /api/deputes/{id}/controverses). */
+/**
+ * Popup d'ajout d'une controverse pour un député : création directe pour un admin connecté
+ * (POST /api/deputes/{id}/controverses), proposition à valider pour un visiteur
+ * (POST /api/deputes/{id}/controverses/propositions).
+ */
 @Component({
   selector: 'app-controverse-form',
   imports: [ReactiveFormsModule],
@@ -34,7 +39,12 @@ export class ControverseFormComponent {
 
   readonly deputeId = input.required<string>();
   readonly deputeNom = input<string>('');
+  protected readonly auth = inject(AuthService);
+
+  /** Admin : casserole créée et publiée. */
   readonly added = output<Controverse>();
+  /** Visiteur : proposition enregistrée, en attente de validation. */
+  readonly proposed = output<void>();
   readonly cancelled = output<void>();
 
   protected readonly busy = signal(false);
@@ -60,16 +70,28 @@ export class ControverseFormComponent {
     };
     this.busy.set(true);
     this.error.set('');
-    this.http.post<Controverse>(`${API_URL}/deputes/${this.deputeId()}/controverses`, body).subscribe({
-      next: (created) => {
-        this.busy.set(false);
-        this.added.emit(created);
-      },
-      error: (e: HttpErrorResponse) => {
-        this.busy.set(false);
-        this.error.set(this.message(e));
-      },
-    });
+    const onError = (e: HttpErrorResponse) => {
+      this.busy.set(false);
+      this.error.set(this.message(e));
+    };
+    if (this.auth.isLoggedIn()) {
+      this.http.post<Controverse>(`${API_URL}/deputes/${this.deputeId()}/controverses`, body).subscribe({
+        next: (created) => {
+          this.busy.set(false);
+          this.added.emit(created);
+        },
+        error: onError,
+      });
+    } else {
+      // proposition anonyme : enregistrée non vérifiée, invisible tant qu'un admin ne l'a pas validée
+      this.http.post<void>(`${API_URL}/deputes/${this.deputeId()}/controverses/propositions`, body).subscribe({
+        next: () => {
+          this.busy.set(false);
+          this.proposed.emit();
+        },
+        error: onError,
+      });
+    }
   }
 
   protected cancel(): void {
@@ -80,7 +102,9 @@ export class ControverseFormComponent {
     switch (e.status) {
       case 401:
       case 403:
-        return "Connexion administrateur requise : connectez-vous (en haut à droite) puis réessayez.";
+        return 'Session expirée : reconnectez-vous (en haut à droite) puis réessayez.';
+      case 429:
+        return 'Trop de propositions depuis votre adresse : réessayez dans une heure.';
       case 400:
         return 'Données invalides : vérifiez les champs.';
       case 404:

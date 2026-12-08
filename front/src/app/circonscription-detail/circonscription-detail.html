@@ -32,15 +32,20 @@
       <div class="muted">Aucune casserole documentée dans la base.</div>
     }
 
-    @if (auth.isLoggedIn()) {
-      <button type="button" class="btn btn-primary add" (click)="adding.set(true)">Ajouter une casserole</button>
+    <button type="button" class="btn btn-primary add" (click)="adding.set(true); proposed.set(false)">
+      Ajouter une casserole
+    </button>
+
+    @if (proposed()) {
+      <div class="muted" role="status">Merci : votre proposition sera publiée après vérification.</div>
     }
 
-    @if (adding() && auth.isLoggedIn()) {
+    @if (adding()) {
       <app-controverse-form
         [deputeId]="d.id"
         [deputeNom]="d.prenom + ' ' + d.nom"
         (added)="onAdded($event)"
+        (proposed)="onProposed()"
         (cancelled)="adding.set(false)"
       />
     }

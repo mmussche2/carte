@@ -43,12 +43,18 @@
       }
     </label>
 
+    @if (!auth.isLoggedIn()) {
+      <div class="muted">Votre proposition sera vérifiée par un administrateur avant d'être publiée.</div>
+    }
+
     @if (error()) {
       <div class="error" role="alert">{{ error() }}</div>
     }
 
     <div class="actions">
-      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || busy()">Ajouter</button>
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid || busy()">
+          {{ auth.isLoggedIn() ? 'Ajouter' : 'Proposer' }}
+        </button>
       <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
     </div>
   </form>

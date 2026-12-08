@@ -27,7 +27,15 @@ describe('ControverseFormComponent', () => {
     fill('sources', 'https://exemple.fr/a\nhttps://exemple.fr/b');
   }
 
-  beforeEach(async () => {
+  async function setup(admin: boolean): Promise<void> {
+    if (admin) {
+      sessionStorage.setItem(
+        'carte.session',
+        JSON.stringify({ token: 't', username: 'admin', expiresAt: Date.now() + 3_600_000 }),
+      );
+    } else {
+      sessionStorage.removeItem('carte.session');
+    }
     await TestBed.configureTestingModule({
       imports: [ControverseFormComponent],
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -37,6 +45,43 @@ describe('ControverseFormComponent', () => {
     fixture.componentRef.setInput('deputeId', 'PA1');
     fixture.detectChanges();
     el = fixture.nativeElement;
+  }
+
+  beforeEach(() => setup(true));
+  afterEach(() => sessionStorage.removeItem('carte.session'));
+
+  describe('visiteur non connecté', () => {
+    beforeEach(() => {
+      TestBed.resetTestingModule();
+      return setup(false);
+    });
+
+    it('propose la casserole (non vérifiée) via l\'endpoint de proposition', () => {
+      let proposed = 0;
+      let created = 0;
+      fixture.componentInstance.proposed.subscribe(() => proposed++);
+      fixture.componentInstance.added.subscribe(() => created++);
+      expect(submitBtn().textContent).toContain('Proposer');
+      expect(el.textContent).toContain('vérifiée par un administrateur');
+      fillAll();
+      submitBtn().click();
+
+      const req = http.expectOne(`${API_URL}/deputes/PA1/controverses/propositions`);
+      expect(req.request.method).toBe('POST');
+      req.flush(null, { status: 202, statusText: 'Accepted' });
+      expect(proposed).toBe(1);
+      expect(created).toBe(0);
+    });
+
+    it('affiche une erreur si la limite de propositions est atteinte (429)', () => {
+      fillAll();
+      submitBtn().click();
+      http
+        .expectOne(`${API_URL}/deputes/PA1/controverses/propositions`)
+        .flush(null, { status: 429, statusText: 'Too Many Requests' });
+      fixture.detectChanges();
+      expect(el.querySelector('[role="alert"]')?.textContent).toContain('Trop de propositions');
+    });
   });
 
   it('marque les champs obligatoires d\'un astérisque (classe required)', () => {
@@ -84,7 +129,7 @@ describe('ControverseFormComponent', () => {
     http.expectOne(`${API_URL}/deputes/PA1/controverses`).flush(null, { status: 401, statusText: 'Unauthorized' });
     fixture.detectChanges();
     expect(created).toEqual([]);
-    expect(el.querySelector('[role="alert"]')?.textContent).toContain('Connexion administrateur');
+    expect(el.querySelector('[role="alert"]')?.textContent).toContain('Session expirée');
   });
 
   it('"Annuler" émet cancelled sans appeler l\'API', () => {
