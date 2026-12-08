@@ -1,0 +1,15 @@
+<header>
+  <h1 i18n="@@header.titre">Carte</h1>
+  <nav>
+    @if (auth.isLoggedIn()) {
+      <button type="button" class="btn btn-primary" (click)="reviewing.set(true)" i18n="@@header.propositions">
+        Casseroles proposées
+      </button>
+    }
+  </nav>
+  <app-login />
+</header>
+
+@if (reviewing() && auth.isLoggedIn()) {
+  <app-admin-casseroles (closed)="reviewing.set(false)" (validated)="casseroleValidee.emit()" />
+}

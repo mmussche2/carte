@@ -1,0 +1,50 @@
+<div class="overlay" (keydown.escape)="close()">
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="titre-admin">
+    <header>
+      <h2 id="titre-admin" i18n="@@admin.titre">Casseroles proposées</h2>
+      <button type="button" class="close" (click)="close()" aria-label="Fermer" i18n-aria-label="@@admin.fermer">×</button>
+    </header>
+
+    @if (error()) {
+      <div class="error" role="alert">{{ error() }}</div>
+    }
+
+    @if (loading()) {
+      <div class="muted" i18n="@@admin.chargement">Chargement…</div>
+    } @else if (propositions().length === 0) {
+      <div class="muted" i18n="@@admin.vide">Aucune casserole en attente de validation.</div>
+    } @else {
+      @for (p of propositions(); track p.id) {
+        <article class="proposition">
+          <div class="titre">
+            <strong>{{ p.deputeNom }}</strong>
+            <span class="badge" [class.auto]="p.origine === 'auto'">
+              @if (p.origine === 'auto') {
+                <ng-container i18n="@@admin.origine.auto">Recherche automatique</ng-container>
+              } @else {
+                <ng-container i18n="@@admin.origine.visiteur">Visiteur</ng-container>
+              }
+            </span>
+          </div>
+          <div>
+            {{ p.type }} — <span class="statut">{{ p.statut }}</span> <small>{{ p.date }}</small>
+          </div>
+          <p>{{ p.resume }}</p>
+          <ul>
+            @for (s of p.sources; track s) {
+              <li><a [href]="s" target="_blank" rel="noopener noreferrer">{{ s }}</a></li>
+            }
+          </ul>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" [disabled]="busyId() !== null" (click)="validate(p)" i18n="@@admin.valider">
+              Valider
+            </button>
+            <button type="button" class="btn btn-danger" [disabled]="busyId() !== null" (click)="reject(p)" i18n="@@admin.refuser">
+              Refuser
+            </button>
+          </div>
+        </article>
+      }
+    }
+  </section>
+</div>

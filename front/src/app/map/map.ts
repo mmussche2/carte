@@ -80,6 +80,11 @@ export class MapComponent implements OnDestroy {
     this.map?.setTarget(undefined);
   }
 
+  /** Recharge les circonscriptions (ex. après la validation d'une casserole) en conservant la sélection. */
+  reload(): void {
+    this.load();
+  }
+
   private load(): void {
     this.http.get(`${API_URL}/circonscriptions`).subscribe({
       next: (data) => {
@@ -87,7 +92,9 @@ export class MapComponent implements OnDestroy {
           dataProjection: 'EPSG:4326',
           featureProjection: 'EPSG:3857',
         });
+        this.source.clear();
         this.source.addFeatures(features);
+        this.restoreSelection(features);
         this.status.set(
           $localize`:@@map.status.charge:${features.length}:count: circonscriptions — cliquez pour voir le député`,
         );
@@ -95,6 +102,23 @@ export class MapComponent implements OnDestroy {
       error: () =>
         this.status.set($localize`:@@map.status.erreur:API injoignable (le back tourne-t-il sur :8080 ?)`),
     });
+  }
+
+  private restoreSelection(features: Feature[]): void {
+    const previous = this.selected();
+    if (!previous) return;
+    const same = features.find(
+      (f) =>
+        f.get('codeCirconscription') === previous.codeCirconscription &&
+        f.get('codeDepartement') === previous.codeDepartement,
+    );
+    if (!same) {
+      this.deselect();
+      return;
+    }
+    this.selectedFeature = same;
+    const { geometry, ...props } = same.getProperties();
+    this.selected.set(props as CirconscriptionProps);
   }
 
   /** Couleur du groupe ; contour rouge épais si le député a des controverses documentées. */

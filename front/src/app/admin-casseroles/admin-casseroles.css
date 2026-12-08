@@ -1,0 +1,98 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  font: 14px system-ui, sans-serif;
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 640px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 18px 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.close {
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.proposition {
+  border: 1px solid #ddd;
+  border-left: 3px solid #d32f2f;
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+.titre {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge {
+  background: #616161;
+  color: #fff;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.badge.auto {
+  background: #6a1b9a;
+}
+
+.statut {
+  font-style: italic;
+}
+
+p {
+  margin: 4px 0;
+}
+
+ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.muted {
+  color: #555;
+  font-size: 13px;
+}
+
+.error {
+  color: #b71c1c;
+}
