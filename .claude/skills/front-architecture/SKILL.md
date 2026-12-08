@@ -63,3 +63,9 @@ Le build signale un dépassement de budget du bundle (OpenLayers) : sans rapport
 - [ ] Boutons en `btn btn-primary` / `btn btn-secondary`
 - [ ] Imports relatifs corrigés après tout déplacement (grep des anciens chemins)
 - [ ] `ng build` et `ng test` passent
+
+## i18n (@angular/localize, langue source : français)
+
+- Tout texte affiché passe par i18n : attribut `i18n="@@page.cle"` dans les templates (`i18n-placeholder`, `i18n-aria-label` pour les attributs), ``$localize`:@@page.cle:Texte` `` dans le TypeScript. Identifiants `@@` explicites, préfixés par le composant.
+- Les données venant de l'API (noms, résumés, statuts de casseroles) ne sont pas traduites.
+- Après avoir ajouté ou modifié un texte : `npm run i18n:extract` (met à jour `src/locale/messages.json`). Pour une nouvelle langue : copier ce fichier en `messages.<locale>.json`, traduire les valeurs de `translations`, déclarer la locale dans `angular.json` (`i18n.locales`) puis activer `localize` au build ; nginx doit alors servir chaque locale sous son préfixe.

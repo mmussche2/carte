@@ -1,18 +1,26 @@
 @if (auth.isLoggedIn()) {
-  <span>Connecté : <strong>{{ auth.username() }}</strong></span>
-  <button type="button" (click)="auth.logout()">Déconnexion</button>
+  <span i18n="@@login.connecte">Connecté : <strong>{{ auth.username() }}</strong></span>
+  <button type="button" (click)="auth.logout()" i18n="@@login.deconnexion">Déconnexion</button>
 } @else {
   <form (ngSubmit)="submit()">
-    <input name="username" placeholder="Identifiant" autocomplete="username" [(ngModel)]="username" required />
+    <input
+      name="username"
+      placeholder="Identifiant"
+      i18n-placeholder="@@login.identifiant"
+      autocomplete="username"
+      [(ngModel)]="username"
+      required
+    />
     <input
       name="password"
       type="password"
       placeholder="Mot de passe"
+      i18n-placeholder="@@login.mot-de-passe"
       autocomplete="current-password"
       [(ngModel)]="password"
       required
     />
-    <button type="submit" [disabled]="busy()">Connexion</button>
+    <button type="submit" [disabled]="busy()" i18n="@@login.connexion">Connexion</button>
   </form>
   @if (error()) {
     <span class="error" role="alert">{{ error() }}</span>

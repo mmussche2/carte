@@ -37,7 +37,7 @@ export class MapComponent implements OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly mapEl = viewChild.required<ElementRef<HTMLDivElement>>('map');
 
-  protected readonly status = signal('Chargement des circonscriptions…');
+  protected readonly status = signal($localize`:@@map.status.chargement:Chargement des circonscriptions…`);
   protected readonly selected = signal<CirconscriptionProps | null>(null);
 
   private map?: Map;
@@ -88,9 +88,12 @@ export class MapComponent implements OnDestroy {
           featureProjection: 'EPSG:3857',
         });
         this.source.addFeatures(features);
-        this.status.set(`${features.length} circonscriptions — cliquez pour voir le député`);
+        this.status.set(
+          $localize`:@@map.status.charge:${features.length}:count: circonscriptions — cliquez pour voir le député`,
+        );
       },
-      error: () => this.status.set("API injoignable (le back tourne-t-il sur :8080 ?)"),
+      error: () =>
+        this.status.set($localize`:@@map.status.erreur:API injoignable (le back tourne-t-il sur :8080 ?)`),
     });
   }
 

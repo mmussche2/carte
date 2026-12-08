@@ -102,15 +102,15 @@ export class ControverseFormComponent {
     switch (e.status) {
       case 401:
       case 403:
-        return 'Session expirée : reconnectez-vous (en haut à droite) puis réessayez.';
+        return $localize`:@@form.erreur.session:Session expirée : reconnectez-vous (en haut à droite) puis réessayez.`;
       case 429:
-        return 'Trop de propositions depuis votre adresse : réessayez dans une heure.';
+        return $localize`:@@form.erreur.limite:Trop de propositions depuis votre adresse : réessayez dans une heure.`;
       case 400:
-        return 'Données invalides : vérifiez les champs.';
+        return $localize`:@@form.erreur.invalide:Données invalides : vérifiez les champs.`;
       case 404:
-        return 'Député introuvable.';
+        return $localize`:@@form.erreur.depute:Député introuvable.`;
       default:
-        return 'Échec de l’ajout (serveur injoignable ?).';
+        return $localize`:@@form.erreur.echec:Échec de l’ajout (serveur injoignable ?).`;
     }
   }
 }

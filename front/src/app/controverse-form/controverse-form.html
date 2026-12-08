@@ -7,44 +7,57 @@
     [formGroup]="form"
     (ngSubmit)="submit()"
   >
-    <h2 id="titre-controverse">Ajouter une casserole</h2>
+    <h2 id="titre-controverse" i18n="@@form.titre">Ajouter une casserole</h2>
     @if (deputeNom()) {
       <div class="muted">{{ deputeNom() }}</div>
     }
 
     <label>
-      <span class="label required">Date de l'événement</span>
+      <span class="label required" i18n="@@form.date">Date de l'événement</span>
       <input type="date" formControlName="date" />
       @if (form.controls.date.touched && form.controls.date.invalid) {
-        <small class="field-error">Date requise.</small>
+        <small class="field-error" i18n="@@form.date.erreur">Date requise.</small>
       }
     </label>
 
     <label>
-      <span class="label required">Type</span>
-      <input type="text" formControlName="type" maxlength="100" placeholder="ex. condamnation" />
+      <span class="label required" i18n="@@form.type">Type</span>
+      <input
+        type="text"
+        formControlName="type"
+        maxlength="100"
+        placeholder="ex. condamnation"
+        i18n-placeholder="@@form.type.exemple"
+      />
     </label>
 
     <label>
-      <span class="label required">Statut</span>
-      <input type="text" formControlName="statut" placeholder="ex. condamnation en appel, pourvoi en cours" />
+      <span class="label required" i18n="@@form.statut">Statut</span>
+      <input
+        type="text"
+        formControlName="statut"
+        placeholder="ex. condamnation en appel, pourvoi en cours"
+        i18n-placeholder="@@form.statut.exemple"
+      />
     </label>
 
     <label>
-      <span class="label required">Résumé</span>
+      <span class="label required" i18n="@@form.resume">Résumé</span>
       <textarea formControlName="resume" rows="4"></textarea>
     </label>
 
     <label>
-      <span class="label required">Sources (une URL par ligne)</span>
+      <span class="label required" i18n="@@form.sources">Sources (une URL par ligne)</span>
       <textarea formControlName="sources" rows="3" placeholder="https://…"></textarea>
       @if (form.controls.sources.touched && form.controls.sources.invalid) {
-        <small class="field-error">Au moins une URL http(s), une par ligne.</small>
+        <small class="field-error" i18n="@@form.sources.erreur">Au moins une URL http(s), une par ligne.</small>
       }
     </label>
 
     @if (!auth.isLoggedIn()) {
-      <div class="muted">Votre proposition sera vérifiée par un administrateur avant d'être publiée.</div>
+      <div class="muted" i18n="@@form.info-proposition">
+        Votre proposition sera vérifiée par un administrateur avant d'être publiée.
+      </div>
     }
 
     @if (error()) {
@@ -53,9 +66,13 @@
 
     <div class="actions">
       <button type="submit" class="btn btn-primary" [disabled]="form.invalid || busy()">
-          {{ auth.isLoggedIn() ? 'Ajouter' : 'Proposer' }}
-        </button>
-      <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
+        @if (auth.isLoggedIn()) {
+          <ng-container i18n="@@form.ajouter">Ajouter</ng-container>
+        } @else {
+          <ng-container i18n="@@form.proposer">Proposer</ng-container>
+        }
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()" i18n="@@form.annuler">Annuler</button>
     </div>
   </form>
 </div>

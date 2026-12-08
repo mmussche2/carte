@@ -25,7 +25,7 @@ export class LoginComponent {
         this.busy.set(false);
       },
       error: (e) => {
-        this.error.set(e.status === 401 ? 'Identifiants invalides' : 'Serveur injoignable');
+        this.error.set(e.status === 401 ? $localize`:@@login.erreur.identifiants:Identifiants invalides` : $localize`:@@login.erreur.serveur:Serveur injoignable`);
         this.busy.set(false);
       },
     });

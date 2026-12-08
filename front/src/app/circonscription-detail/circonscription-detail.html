@@ -1,7 +1,7 @@
 <section class="detail">
   <header>
     <strong>{{ circonscription().nomCirconscription }}</strong>
-    <button type="button" class="close" (click)="closed.emit()" aria-label="Fermer">×</button>
+    <button type="button" class="close" (click)="closed.emit()" aria-label="Fermer" i18n-aria-label="@@detail.fermer">×</button>
   </header>
   <div class="muted">{{ circonscription().nomDepartement }} ({{ circonscription().codeDepartement }})</div>
 
@@ -10,10 +10,16 @@
       <span class="swatch" [style.background]="d.couleur"></span>
       {{ d.civilite }} {{ d.prenom }} {{ d.nom }}
     </div>
-    <div class="muted">{{ d.groupeNom ?? 'Sans groupe' }}</div>
+    <div class="muted">
+      @if (d.groupeNom) {
+        {{ d.groupeNom }}
+      } @else {
+        <ng-container i18n="@@detail.sans-groupe">Sans groupe</ng-container>
+      }
+    </div>
 
     @if (d.controverses.length) {
-      <h3>Casseroles documentées ({{ d.controverses.length }})</h3>
+      <h3 i18n="@@detail.casseroles">Casseroles documentées ({{ d.controverses.length }})</h3>
       @for (k of d.controverses; track $index) {
         <details class="controverse">
           <summary>{{ k.type }}</summary>
@@ -29,15 +35,15 @@
         </details>
       }
     } @else {
-      <div class="muted">Aucune casserole documentée dans la base.</div>
+      <div class="muted" i18n="@@detail.aucune-casserole">Aucune casserole documentée dans la base.</div>
     }
 
-    <button type="button" class="btn btn-primary add" (click)="adding.set(true); proposed.set(false)">
+    <button type="button" class="btn btn-primary add" (click)="adding.set(true); proposed.set(false)" i18n="@@detail.ajouter">
       Ajouter une casserole
     </button>
 
     @if (proposed()) {
-      <div class="muted" role="status">Merci : votre proposition sera publiée après vérification.</div>
+      <div class="muted" role="status" i18n="@@detail.merci">Merci : votre proposition sera publiée après vérification.</div>
     }
 
     @if (adding()) {
@@ -50,6 +56,6 @@
       />
     }
   } @else {
-    <div class="muted">Siège sans député.</div>
+    <div class="muted" i18n="@@detail.siege-vide">Siège sans député.</div>
   }
 </section>
